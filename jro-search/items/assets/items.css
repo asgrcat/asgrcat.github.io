@@ -3651,14 +3651,18 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .item-detail-list {
+    .item-detail-list,
+    .item-prefix-list {
       display: grid;
       grid-template-columns: max-content minmax(0, 1fr);
       gap: 8px 12px;
       margin: 0;
+      font-size: 12px;
+    }
+
+    .item-detail-list {
       border-top: 1px solid var(--border-soft);
       padding-top: 16px;
-      font-size: 12px;
     }
 
     .item-detail-label {
@@ -3676,6 +3680,23 @@
       font-weight: 650;
       font-variant-numeric: tabular-nums;
       overflow-wrap: anywhere;
+    }
+
+    .item-prefix-block {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 12px;
+    }
+
+    .item-prefix-credit {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: end;
+    }
+
+    .item-prefix-credit a {
+      color: inherit;
+      text-underline-offset: 2px;
     }
 
     .acquisition-body {
