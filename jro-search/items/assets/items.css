@@ -4457,7 +4457,9 @@
       gap: 5px;
     }
 
-    .effect-button {
+    .enchantment-effect-trigger {
+      display: inline-flex;
+      align-items: center;
       min-height: 26px;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -4466,12 +4468,34 @@
       color: var(--primary-strong);
       font-size: 12px;
       font-weight: 700;
+      cursor: help;
     }
 
-    .effect-button:hover,
-    .effect-button.is-active {
+    .enchantment-effect-trigger[aria-describedby] {
       border-color: var(--primary);
       background: var(--primary-soft);
+    }
+
+    .enchantment-effect-panel {
+      position: fixed;
+      z-index: 60;
+      width: max-content;
+      max-width: min(27rem, var(--enchantment-effect-available-width, 100vw));
+      overflow: auto;
+      overscroll-behavior: contain;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--surface-elevated);
+      box-shadow: var(--shadow);
+      overflow-wrap: anywhere;
+    }
+
+    .enchantment-effect-title {
+      margin-bottom: 6px;
+      color: var(--primary-strong);
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .iframe-wrap {
