@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja" class="tools-document package-prices-document" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>パッケージ相場 | JRO Search</title>
+  <meta name="description" content="ラグナロクオンラインのパッケージ収録装備の露店相場を比較できます。">
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('jro-search.items.theme');
+        if (['dark', 'light', 'ocean', 'sky', 'forest', 'mint', 'violet', 'sakura', 'amber', 'sunlight'].includes(theme)) document.documentElement.dataset.theme = theme;
+        localStorage.removeItem('jro-search.items.accent');
+        delete document.documentElement.dataset.accent;
+      } catch {}
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../favicon/transparent/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600;700&amp;family=JetBrains+Mono:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="../items/assets/items.css?v=0a65d410c57a">
+  <link rel="stylesheet" href="../tools/assets/tokens.css?v=0505724d2353">
+  <link rel="stylesheet" href="../tools/assets/tools.css?v=8ff5106337ba">
+  <link rel="stylesheet" href="./package-prices.css?v=40dd6b1c58db">
+  <!-- Google tag (gtag.js) -->
+  <script>
+    (() => {
+      if (window.location.hostname !== 'asgrcat.github.io') return;
+
+      const measurementId = 'G-6FBS7Y3XEZ';
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId, {
+        content_group: 'package_prices',
+        jro_search_section: 'package_prices',
+      });
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(script);
+    })();
+  </script>
+</head>
+<body class="tools-body package-prices-body">
+  <div class="app-shell">
+    <div class="workspace">
+      <a class="skip-link" href="#main">本文へ移動</a>
+      <header class="app-header">
+        <div class="brand">
+          <img class="brand-icon" src="../favicon/transparent/brand-icon.svg?v=386911cff5db" width="32" height="32" alt="">
+          <p class="brand-title">JRO Search</p>
+        </div>
+
+        <div class="nav-menu">
+          <input class="nav-menu-check" id="navMenuToggle" type="checkbox" aria-label="メニューを開く">
+          <label class="nav-menu-toggle" for="navMenuToggle">メニュー</label>
+          <nav aria-label="サイト内ナビゲーション">
+            <p class="nav-section-title">Search</p>
+            <ul class="nav-list">
+              <li>
+                <a class="nav-link" href="../items/">
+                  <i class="fa-solid fa-box" aria-hidden="true"></i>
+                  <span>アイテム検索</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-link" href="../monsters/">
+                  <i class="fa-solid fa-paw" aria-hidden="true"></i>
+                  <span>モンスター検索</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-link" href="./" aria-current="page">
+                  <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+                  <span>パッケージ相場</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-link" href="../tools/">
+                  <i class="fa-solid fa-toolbox" aria-hidden="true"></i>
+                  <span>ツール</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdXCycYpzNo10uk7OQH8SkYWCtEPN2WPfTvuBzbHrFYyhdyBg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-solid fa-message" aria-hidden="true"></i>
+                  <span>問い合わせ</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square nav-link-external" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="header-meta" role="group" aria-label="表示設定">
+          <time class="price-updated" id="pm-updated" hidden></time>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマを変更" aria-expanded="false" aria-controls="colorModePopover" data-theme-value="dark">
+            <i class="fa-solid fa-gear theme-toggle-icon" aria-hidden="true"></i>
+          </button>
+          <div class="color-mode-popover" id="colorModePopover" role="dialog" aria-label="テーマ" hidden>
+            <div class="color-mode-section">
+              <p class="color-mode-title">テーマ</p>
+              <div class="color-mode-options" role="group" aria-label="テーマ">
+                <button class="color-mode-option" type="button" data-theme-choice="dark" aria-pressed="true">
+                  <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                  ダーク
+                </button>
+                <button class="color-mode-option" type="button" data-theme-choice="light" aria-pressed="false">
+                  <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                  ライト
+                </button>
+                <button class="color-mode-option" type="button" data-theme-choice="ocean" aria-pressed="false">
+                  <i class="fa-solid fa-water" aria-hidden="true"></i>
+                  青夜
+                </button>
+                <button class="color-mode-option" type="button" data-theme-choice="sky" aria-pressed="false">
+                  <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+                  朝空
+                </button>
+                <button class="color-mode-option" type="button" data-theme-choice="forest" aria-pressed="false">
+                  <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                  翠森
+                </button>
+                <button class="color-mode-option" type="button" data-theme-choice="mint" aria-pressed="false">
+                  <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+                  若草
+                </button>
+                <button class="color-mode-option" type="button" data-theme-choice="violet" aria-pressed="false">
+                  <i class="fa-solid fa-gem" aria-hidden="true"></i>
+                  紫宵
+                </button>
+                <button class="color-mode-option" type="button" data-theme-choice="sakura" aria-pressed="false">
+                  <i class="fa-solid fa-spa" aria-hidden="true"></i>
+                  桜色
+                </button>
+                <button class="color-mode-option" type="button" data-theme-choice="amber" aria-pressed="false">
+                  <i class="fa-solid fa-fire-flame-simple" aria-hidden="true"></i>
+                  琥珀
+                </button>
+                <button class="color-mode-option" type="button" data-theme-choice="sunlight" aria-pressed="false">
+                  <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
+                  陽光
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+  <main id="main">
+  <section id="package-prices" aria-labelledby="pm-title">
+    <h1 class="pm-title" id="pm-title">パッケージ相場</h1>
+    <p class="pm-loading" id="pm-status" role="status">相場を読み込み中…</p>
+    <div class="pm-workspace" id="pm-workspace" hidden>
+      <aside class="search-controls pm-sidebar" aria-label="比較するパッケージ">
+        <div class="filter-panel filter-section">
+          <div class="filter-section-groups" id="pm-picker"></div>
+        </div>
+      </aside>
+
+      <section class="pm-main" aria-label="相場の比較と内訳">
+        <figure class="pm-chart" aria-labelledby="pm-chart-title">
+          <h2 id="pm-chart-title">中央値合計の比較</h2>
+          <div class="pm-chart-grid" id="pm-plot">
+            <div class="pm-gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="pm-bars" id="pm-bars" role="group" aria-label="パッケージ別の参考総額"></div>
+            <div class="pm-axis pm-muted pm-number" id="pm-axis" aria-hidden="true"></div>
+            <span class="pm-axis-unit pm-muted" aria-hidden="true">Zeny</span>
+          </div>
+          <p class="pm-empty pm-muted" id="pm-empty" hidden>比較するパッケージを選んでください。</p>
+        </figure>
+
+        <section class="pm-details" id="pm-details" aria-labelledby="pm-detail-title">
+          <header class="pm-detail-head">
+            <div>
+              <h2 id="pm-detail-title"></h2>
+              <p class="pm-muted" id="pm-detail-coverage" aria-live="polite" hidden></p>
+            </div>
+            <span class="pm-table-unit pm-muted">単位 Zeny</span>
+          </header>
+          <table class="pm-table" role="table" aria-labelledby="pm-detail-title">
+            <thead role="rowgroup"><tr role="row">
+              <th role="columnheader" scope="col">収録アイテム</th>
+              <th role="columnheader" scope="col" class="pm-money pm-median">中央値</th>
+              <th role="columnheader" scope="col" class="pm-money">最小値</th>
+              <th role="columnheader" scope="col" class="pm-money">最大値</th>
+            </tr></thead>
+            <tbody role="rowgroup" id="pm-items"></tbody>
+            <tfoot role="rowgroup" id="pm-totals"></tfoot>
+          </table>
+        </section>
+      </section>
+    </div>
+  </section>
+  </main>
+      <footer class="site-footer">
+        <p>本サイトは「ラグナロクオンライン」の二次創作による非公式データ検索サイトです。</p>
+        <p>© Gravity Co., Ltd. &amp; Lee MyoungJin(studio DTDS). All Rights Reserved.</p>
+        <p>Published by GungHo Online Entertainment, Inc.</p>
+        <p>当コンテンツの再利用（再転載・配布など）は、禁止しています。</p>
+      </footer>
+    </div>
+  </div>
+  <script src="../tools/assets/tools.js?v=341102b605c1" defer></script>
+  <script src="./package-prices.js?v=72c0896b01bf" defer></script>
+</body>
+</html>

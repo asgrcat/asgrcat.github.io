@@ -509,7 +509,7 @@
 
     .nav-list {
       display: grid;
-      grid-template-columns: repeat(4, 136px);
+      grid-template-columns: repeat(5, minmax(0, 136px));
       gap: 4px;
       margin: 0;
       padding: 0;
