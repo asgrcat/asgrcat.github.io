@@ -116,7 +116,7 @@
         </div>
 
         <div class="header-meta" role="group" aria-label="更新と表示設定">
-          <button class="header-pill version-history-button" id="updateStatus" type="button" aria-label="更新履歴を表示" aria-expanded="false" aria-controls="versionHistoryPanel">v26.12.2</button>
+          <button class="header-pill version-history-button" id="updateStatus" type="button" aria-label="更新履歴を表示" aria-expanded="false" aria-controls="versionHistoryPanel">v26.12.3</button>
           <button class="update-info-button" id="updateInfoButton" type="button" aria-label="アイテムの追加・更新情報を表示" aria-expanded="false" aria-controls="updateInfoPanel" hidden>
             <i class="fa-solid fa-bell" aria-hidden="true"></i>
           </button>
@@ -208,6 +208,13 @@
                       <span>装備</span>
                     </summary>
                     <div class="filter-subgroup">
+                      <div class="filter-subheading">破損</div>
+                      <div class="chip-row filter-grid-row filter-grid-row-position" aria-label="破損">
+                        <button class="chip" type="button" aria-pressed="false" data-filter-group="breakable" data-filter-value="する">破損する</button>
+                        <button class="chip" type="button" aria-pressed="false" data-filter-group="breakable" data-filter-value="しない">破損しない</button>
+                      </div>
+                    </div>
+                    <div class="filter-subgroup filter-row-offset">
                       <div class="filter-subheading">装備位置</div>
                       <div class="chip-row filter-grid-row filter-grid-row-position" aria-label="装備位置">
                         <button class="chip" type="button" aria-pressed="false" data-filter-group="position" data-filter-value="upper">上段</button>
@@ -842,11 +849,11 @@
     </button>
   </div>
 
-  <script src="./assets/search-core.js?v=c310276951cb"></script>
+  <script src="./assets/search-core.js?v=e76866725290"></script>
   <script src="./assets/job-filter.js?v=d99a7da54926"></script>
   <script src="./assets/item-search-service.js?v=cb9c21eb9621"></script>
   <script src="./assets/item-description-history.js?v=3fc7a538774e"></script>
-  <script src="./assets/items.js?v=4f1cc5522e67"></script>
+  <script src="./assets/items.js?v=6e823171e6ef"></script>
   <script src="./assets/webmcp.js?v=3db0dd395c17"></script>
 </body>
 </html>
