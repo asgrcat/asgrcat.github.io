@@ -3,13 +3,11 @@
 .monster-workspace {
   display: grid;
   --monster-filter-pane-width: 366px;
-  --monster-search-pane-width: 64%;
-  --monster-resizer-space: 38px;
   grid-template-columns:
     var(--monster-filter-pane-width)
-    minmax(0, calc(var(--monster-search-pane-width) - var(--monster-filter-pane-width)))
-    var(--monster-resizer-space)
-    minmax(280px, 1fr);
+    minmax(0, calc(var(--search-pane-track-width) - var(--monster-filter-pane-width)))
+    var(--pane-divider-space)
+    minmax(var(--preview-pane-min-width), 1fr);
   min-height: 0;
 }
 
@@ -259,7 +257,7 @@ body {
 
 @media (min-width: 961px) {
   .monster-search-form {
-    grid-template-columns: minmax(220px, 1fr) 112px 32px;
+    grid-template-columns: minmax(0, 1fr) 112px 32px;
     gap: 6px;
   }
   .monster-search-input,
@@ -343,8 +341,8 @@ body {
 .monster-pane-resizer {
   position: relative;
   grid-column: 3;
-  width: var(--monster-resizer-space);
-  min-width: var(--monster-resizer-space);
+  width: var(--pane-divider-space);
+  min-width: var(--pane-divider-space);
   border: 0;
   padding: 0;
   background: var(--bg);
@@ -354,7 +352,7 @@ body {
 
 .monster-pane-resizer::before {
   position: absolute;
-  inset: 0 17px;
+  inset: 0 calc(var(--pane-gap) + 3px);
   border-radius: 999px;
   background: var(--border);
   content: "";
@@ -879,7 +877,6 @@ mark {
 @media (min-width: 961px) and (max-width: 1180px) {
   .monster-workspace {
     --monster-filter-pane-width: 310px;
-    --monster-search-pane-width: 66%;
   }
 }
 

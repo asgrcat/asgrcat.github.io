@@ -298,7 +298,6 @@
   const parameters = parseMonsterSearchParameters(window.location.search);
   let monsters = [];
   let selectedMonsterId = parameters.id;
-  let customPaneWidth = null;
   let favoriteSets = [];
   let activeFavoriteSetId = defaultFavoriteSetId;
   let historyMonsterIds = [];
@@ -346,20 +345,30 @@
     searchInput.setAttribute('aria-label', settings[1]);
   };
 
-  const defaultPaneRatio = () => window.matchMedia('(max-width: 1180px)').matches ? 0.66 : 0.64;
+  const currentPaneWidth = () => paneResizer.getBoundingClientRect().left - workspace.getBoundingClientRect().left;
 
   const paneWidthBounds = () => {
-    const workspaceWidth = workspace.getBoundingClientRect().width;
-    const compact = window.matchMedia('(max-width: 1180px)').matches;
-    const preferredMinimum = compact ? 860 : 920;
-    const availableWidth = workspaceWidth - 38 - 280;
-    const minimum = Math.max(700, Math.min(preferredMinimum, availableWidth));
+    const style = getComputedStyle(workspace);
+    const workspaceWidth = workspace.clientWidth;
+    const resizerWidth = paneResizer.getBoundingClientRect().width;
+    const previewMinimum = Number.parseFloat(style.getPropertyValue('--preview-pane-min-width'));
+    const preferredMinimum = Number.parseFloat(style.getPropertyValue('--search-pane-min-width'));
+    const maximum = workspaceWidth - resizerWidth - previewMinimum;
 
     return {
-      minimum,
-      maximum: Math.max(minimum, availableWidth),
+      minimum: Math.min(preferredMinimum, maximum),
+      maximum,
       workspaceWidth,
     };
+  };
+
+  const updatePaneResizerValue = () => {
+    if (window.matchMedia('(max-width: 960px)').matches) return;
+    const { minimum, maximum, workspaceWidth } = paneWidthBounds();
+    const percent = (width) => String(Math.round(width / workspaceWidth * 100));
+    paneResizer.setAttribute('aria-valuemin', percent(minimum));
+    paneResizer.setAttribute('aria-valuemax', percent(maximum));
+    paneResizer.setAttribute('aria-valuenow', percent(currentPaneWidth()));
   };
 
   const applyPaneWidth = (requestedWidth, save = false) => {
@@ -369,9 +378,8 @@
 
     const bounds = paneWidthBounds();
     const width = Math.min(bounds.maximum, Math.max(bounds.minimum, requestedWidth));
-    customPaneWidth = width;
-    workspace.style.setProperty('--monster-search-pane-width', `${width}px`);
-    paneResizer.setAttribute('aria-valuenow', String(Math.round(width / bounds.workspaceWidth * 100)));
+    workspace.style.setProperty('--search-pane-width', `${width}px`);
+    updatePaneResizerValue();
 
     if (save) {
       try {
@@ -381,9 +389,8 @@
   };
 
   const resetPaneWidth = () => {
-    customPaneWidth = null;
-    workspace.style.removeProperty('--monster-search-pane-width');
-    paneResizer.setAttribute('aria-valuenow', String(Math.round(defaultPaneRatio() * 100)));
+    workspace.style.removeProperty('--search-pane-width');
+    updatePaneResizerValue();
     try {
       window.localStorage.removeItem(paneWidthStorageKey);
     } catch {}
@@ -392,8 +399,9 @@
   const restorePaneWidth = () => {
     try {
       const saved = Number.parseInt(window.localStorage.getItem(paneWidthStorageKey) || '', 10);
-      if (Number.isInteger(saved)) applyPaneWidth(saved);
+      if (Number.isInteger(saved)) workspace.style.setProperty('--search-pane-width', `${saved}px`);
     } catch {}
+    updatePaneResizerValue();
   };
 
   const applyTheme = (theme, save = false) => {
@@ -2124,7 +2132,7 @@
   paneResizer.addEventListener('pointerdown', (event) => {
     if (window.matchMedia('(max-width: 960px)').matches) return;
     const startX = event.clientX;
-    const startWidth = paneResizer.getBoundingClientRect().left - workspace.getBoundingClientRect().left;
+    const startWidth = currentPaneWidth();
     paneResizer.setPointerCapture(event.pointerId);
     paneResizer.setAttribute('aria-pressed', 'true');
     document.body.classList.add('is-monster-resizing');
@@ -2136,7 +2144,7 @@
       paneResizer.removeEventListener('pointercancel', finish);
       paneResizer.setAttribute('aria-pressed', 'false');
       document.body.classList.remove('is-monster-resizing');
-      if (customPaneWidth !== null) applyPaneWidth(customPaneWidth, true);
+      if (workspace.style.getPropertyValue('--search-pane-width')) applyPaneWidth(currentPaneWidth(), true);
     };
 
     paneResizer.addEventListener('pointermove', resize);
@@ -2150,15 +2158,10 @@
       resetPaneWidth();
       return;
     }
-    const currentWidth = paneResizer.getBoundingClientRect().left - workspace.getBoundingClientRect().left;
-    applyPaneWidth(currentWidth + (event.key === 'ArrowRight' ? 16 : -16), true);
+    applyPaneWidth(currentPaneWidth() + (event.key === 'ArrowRight' ? 16 : -16), true);
   });
   paneResizer.addEventListener('dblclick', resetPaneWidth);
-  window.addEventListener('resize', () => {
-    if (customPaneWidth !== null && !window.matchMedia('(max-width: 960px)').matches) {
-      applyPaneWidth(customPaneWidth);
-    }
-  });
+  window.addEventListener('resize', updatePaneResizerValue);
   resultList.addEventListener('keydown', (event) => {
     if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
     const buttons = Array.from(resultList.querySelectorAll('.monster-result-button'));
