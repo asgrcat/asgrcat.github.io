@@ -2308,6 +2308,13 @@
       font-weight: 700;
     }
 
+    .tag.is-filter-match {
+      background: color-mix(in srgb, var(--primary) 25%, var(--surface));
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 68%, var(--surface));
+      color: var(--text);
+      font-weight: 700;
+    }
+
     .empty-result {
       display: none;
       grid-row: 2;
