@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600;700&amp;family=JetBrains+Mono:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="./assets/items.css?v=bb547cf1e412">
+  <link rel="stylesheet" href="./assets/items.css?v=89964fe29361">
   <!-- Google tag (gtag.js) -->
   <script>
     (() => {
@@ -122,7 +122,7 @@
         </div>
 
         <div class="header-meta" role="group" aria-label="更新と表示設定">
-          <button class="header-pill version-history-button" id="updateStatus" type="button" aria-label="更新履歴を表示" aria-expanded="false" aria-controls="versionHistoryPanel">v26.12.7</button>
+          <button class="header-pill version-history-button" id="updateStatus" type="button" aria-label="更新履歴を表示" aria-expanded="false" aria-controls="versionHistoryPanel">v26.12.8</button>
           <button class="update-info-button" id="updateInfoButton" type="button" aria-label="アイテムの追加・更新情報を表示" aria-expanded="false" aria-controls="updateInfoPanel" hidden>
             <i class="fa-solid fa-bell" aria-hidden="true"></i>
           </button>
@@ -192,6 +192,10 @@
         <section class="search-pane" id="searchPane" role="tabpanel" aria-labelledby="searchTab" aria-label="検索フォームと検索結果">
           <div class="search-controls">
             <div class="filter-panel" aria-label="絞り込み条件">
+              <div class="filter-modes" role="group" aria-label="フィルターの操作">
+                <button type="button" aria-pressed="true" data-mode="include">絞り込み <span>0</span></button>
+                <button type="button" aria-pressed="false" data-mode="exclude">除外 <span>0</span></button>
+              </div>
               <div class="filter-panel-body">
                 <section class="filter-section" aria-labelledby="itemFilterSectionTitle">
                   <h2 class="filter-section-heading" id="itemFilterSectionTitle">アイテム条件</h2>
@@ -294,6 +298,11 @@
                     <summary class="filter-heading">
                       <span>職業</span>
                     </summary>
+                    <div class="filter-subgroup">
+                      <div class="chip-row">
+                        <button class="chip" type="button" aria-pressed="false" data-filter-group="all_jobs" data-filter-value="all">全ての職業</button>
+                      </div>
+                    </div>
                     <div class="filter-subgroup">
                       <div class="filter-subheading">職業段階</div>
                       <div class="chip-row" id="jobTierFilterRow" aria-label="職業段階"><!-- prerender:jobTierFilterRow:start --><button data-filter-value="first" data-filter-group="job_tier" aria-pressed="false" type="button" class="chip">1次職</button><button data-filter-value="second" data-filter-group="job_tier" aria-pressed="false" type="button" class="chip">2次職</button><button data-filter-value="transcendent_second" data-filter-group="job_tier" aria-pressed="false" type="button" class="chip">上位2次職</button><button data-filter-value="third" data-filter-group="job_tier" aria-pressed="false" type="button" class="chip">3次職</button><button data-filter-value="fourth" data-filter-group="job_tier" aria-pressed="false" type="button" class="chip">4次職</button><button data-filter-value="expanded_fourth" data-filter-group="job_tier" aria-pressed="false" type="button" class="chip">拡張4次職</button><button data-filter-value="special_first" data-filter-group="job_tier" aria-pressed="false" type="button" class="chip">特殊1次職</button><button data-filter-value="special_second" data-filter-group="job_tier" aria-pressed="false" type="button" class="chip">特殊2次職</button><button data-filter-value="advanced_special_first" data-filter-group="job_tier" aria-pressed="false" type="button" class="chip">上位特殊1次職</button><button data-filter-value="advanced_special_second" data-filter-group="job_tier" aria-pressed="false" type="button" class="chip">上位特殊2次職</button><!-- prerender:jobTierFilterRow:end --></div>
@@ -470,7 +479,7 @@
               <h2 id="additionalSearchTitle">追加条件</h2>
               <button class="button button-subtle button-icon" id="additionalSearchClose" type="button" aria-label="追加条件を閉じる"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </div>
-            <p id="additionalSearchHelp">検索欄と以下のすべての条件を満たすアイテムを表示します。空欄は条件に含みません。</p>
+            <p id="additionalSearchHelp">AND は一致するものに絞り込み、NOT は一致するものを除外します。空欄は条件に含みません。</p>
             <div class="additional-search-position">
               <label for="additionalSearchPosition">装備位置</label>
               <select class="select-field" id="additionalSearchPosition">
@@ -512,10 +521,11 @@
                     <option selected>アイテム名</option>
                     <option>接頭・接尾語</option>
                     <option>説明</option>
+                    <option>エンチャント名</option>
                     <option>すべて</option>
                   </select>
                   <div class="results-action-row" aria-label="検索操作">
-                    <button class="button button-subtle button-icon additional-search-button" id="additionalSearchButton" type="button" aria-label="追加条件" aria-haspopup="dialog" aria-controls="additionalSearchDialog" aria-expanded="false" data-tooltip="追加条件（AND検索）" title="追加条件（AND検索）">
+                    <button class="button button-subtle button-icon additional-search-button" id="additionalSearchButton" type="button" aria-label="追加条件" aria-haspopup="dialog" aria-controls="additionalSearchDialog" aria-expanded="false" data-tooltip="追加条件（AND / NOT）" title="追加条件（AND / NOT）">
                       <i class="fa-solid fa-plus" aria-hidden="true"></i>
                       <span class="additional-search-count" id="additionalSearchCount" hidden></span>
                     </button>
@@ -553,7 +563,6 @@
                     </div>
                   </div>
                 </div>
-
               </div>
             </div>
 
@@ -692,7 +701,9 @@
                 <h3 class="help-section-title">検索</h3>
                 <ul class="help-list">
                   <li>キーワード、アイテム種別、職業、装備位置、効果、要求Lvなどを組み合わせて検索できます。</li>
-                  <li class="additional-search-help">PCでは検索欄横の＋から、対象を個別に指定したAND条件を最大10件追加できます。追加条件はURLと検索条件プリセットにも保存されます。</li>
+                  <li>検索対象を「エンチャント名」にすると、その効果を付与できる装備を探せます。複数の名前をANDで指定すると、すべてが付与候補にある装備を表示します。同時に付与できるかは装備の詳細で確認してください。</li>
+                  <li>「除外」に切り替えて条件を選ぶと、いずれかに一致するアイテムを除外します。同じ条件をもう一度押すと解除できます。</li>
+                  <li class="additional-search-help">PCでは検索欄横の＋から、対象を個別に指定したAND・NOT条件を最大10件追加できます。追加条件はURLと検索条件プリセットにも保存されます。</li>
                   <li>検索条件はURLに反映されるため、現在の条件をそのまま共有できます。</li>
                 </ul>
               </section>
@@ -855,11 +866,11 @@
     </button>
   </div>
 
-  <script src="./assets/search-core.js?v=e76866725290"></script>
+  <script src="./assets/search-core.js?v=64967b931fba"></script>
   <script src="./assets/job-filter.js?v=d99a7da54926"></script>
-  <script src="./assets/item-search-service.js?v=cb9c21eb9621"></script>
+  <script src="./assets/item-search-service.js?v=1899000a018c"></script>
   <script src="./assets/item-description-history.js?v=3fc7a538774e"></script>
-  <script src="./assets/items.js?v=2b5af8e731e5"></script>
+  <script src="./assets/items.js?v=c96beddc3b62"></script>
   <script src="./assets/webmcp.js?v=3db0dd395c17"></script>
 </body>
 </html>
