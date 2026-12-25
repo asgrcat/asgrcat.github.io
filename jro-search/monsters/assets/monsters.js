@@ -197,6 +197,7 @@
   const paneWidthStorageKey = 'jro-search.monsters.searchPaneWidth';
   const legacyFavoriteStorageKey = 'jro-search.monsters.favorites';
   const favoriteSetsStorageKey = 'jro-search.monsters.favoriteSets';
+  const savedEntryLimit = 100;
   const defaultFavoriteSetId = 'default';
   const historyStorageKey = 'jro-search.monsters.history';
   const presetStorageKey = 'jro-search.monsters.searchPresets';
@@ -777,6 +778,11 @@
     const set = activeFavoriteSet();
     if (!set) return;
     const wasFavorite = isFavoriteMonster(id);
+    if (!wasFavorite && set.monsterIds.length >= savedEntryLimit) {
+      window.alert(`1セットに登録できるお気に入りは${savedEntryLimit}件までです。不要なものを削除してから追加してください。`);
+      return;
+    }
+
     set.monsterIds = wasFavorite
       ? set.monsterIds.filter((candidate) => candidate !== id)
       : [id, ...set.monsterIds.filter((candidate) => candidate !== id)];
@@ -813,6 +819,11 @@
       favoriteSetName.focus();
       return;
     }
+    if (favoriteSets.length >= savedEntryLimit) {
+      window.alert(`お気に入りセットは${savedEntryLimit}件までです。不要なものを削除してから追加してください。`);
+      return;
+    }
+
     const id = `set-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     favoriteSets.push({
       id,
@@ -1210,6 +1221,11 @@
   };
 
   const saveCurrentPreset = () => {
+    if (searchPresets.length >= savedEntryLimit) {
+      window.alert(`検索プリセットは${savedEntryLimit}件までです。不要なものを削除してから追加してください。`);
+      return;
+    }
+
     const name = presetName.value.trim() || `検索条件 ${searchPresets.length + 1}`;
     searchPresets = [{
       id: `preset-${Date.now()}-${Math.random().toString(36).slice(2)}`,
@@ -1900,7 +1916,7 @@
     const previousState = analyticsFilterState();
     const hadSearchTerm = searchInput.value.trim() !== '';
     const previousTarget = searchTarget.value;
-    const keepsUtilityPanel = [helpPanel, presetManager, favoriteSetManager]
+    const keepsUtilityPanel = [helpPanel, presetManager]
       .some((panel) => !panel.hidden);
     searchInput.value = '';
     searchTarget.value = 'monster';
@@ -1917,6 +1933,8 @@
     updateInfoPanel.hidden = true;
     updateInfoButton.setAttribute('aria-expanded', 'false');
     syncPanelParameter('');
+    favoriteSetManager.hidden = true;
+    setFavoriteSetMenuVisible(false);
     if (!keepsUtilityPanel) {
       welcome.hidden = false;
       detail.hidden = true;

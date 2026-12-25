@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600;700&amp;family=JetBrains+Mono:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="./assets/items.css?v=89964fe29361">
+  <link rel="stylesheet" href="./assets/items.css?v=6aac2e0e0ebf">
   <!-- Google tag (gtag.js) -->
   <script>
     (() => {
@@ -122,7 +122,7 @@
         </div>
 
         <div class="header-meta" role="group" aria-label="更新と表示設定">
-          <button class="header-pill version-history-button" id="updateStatus" type="button" aria-label="更新履歴を表示" aria-expanded="false" aria-controls="versionHistoryPanel">v26.12.9</button>
+          <button class="header-pill version-history-button" id="updateStatus" type="button" aria-label="更新履歴を表示" aria-expanded="false" aria-controls="versionHistoryPanel">v26.12.10</button>
           <button class="update-info-button" id="updateInfoButton" type="button" aria-label="アイテムの追加・更新情報を表示" aria-expanded="false" aria-controls="updateInfoPanel" hidden>
             <i class="fa-solid fa-bell" aria-hidden="true"></i>
           </button>
@@ -551,6 +551,9 @@
                       <button class="chip" type="button" role="radio" aria-checked="false" data-costume-scope="shadow">シャドウ装備</button>
                     </div>
                     <div class="scope-chip-group scope-chip-group-personal" aria-label="マイリスト">
+                      <button class="chip scope-icon-chip" id="excludedItemsButton" type="button" aria-label="除外リスト" aria-expanded="false" aria-controls="excludedItemsPanel" data-tooltip="除外リスト" title="除外リスト">
+                        <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+                      </button>
                       <button class="chip scope-icon-chip favorite-items" id="favoriteItems" type="button" role="radio" aria-checked="false" aria-expanded="false" aria-controls="favoriteSetManager" aria-label="お気に入り" data-costume-scope="favorite" data-tooltip="お気に入り" title="お気に入り">
                         <i class="fa-regular fa-heart" aria-hidden="true"></i>
                       </button>
@@ -594,6 +597,9 @@
                 <div class="movement-restrictions" id="movementRestrictions" aria-label="取引・移動制限" hidden></div>
               </div>
               <div class="preview-favorite-actions">
+                <button class="exclude-toggle" id="excludeToggle" type="button" aria-label="検索結果から除外" aria-pressed="false" title="検索結果から除外">
+                  <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+                </button>
                 <button class="favorite-toggle preview-favorite-toggle" id="favoriteToggle" type="button" aria-label="お気に入りに追加" aria-pressed="false" title="お気に入り">
                   <i class="fa-regular fa-heart" aria-hidden="true"></i>
                 </button>
@@ -737,6 +743,15 @@
               </section>
 
               <section class="help-section">
+                <h3 class="help-section-title">除外リスト</h3>
+                <ul class="help-list">
+                  <li>検索結果や詳細の <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>（除外）を押すと、そのアイテムを検索結果から非表示にできます。</li>
+                  <li>お気に入りの左にある除外リストのアイコンから一覧を開き、アイテム名や種別で絞り込めます。「解除」で再表示できます。</li>
+                  <li>除外はこのブラウザに保存されます。検索条件をリセットしても残ります。</li>
+                </ul>
+              </section>
+
+              <section class="help-section">
                 <h3 class="help-section-title">検索条件プリセット</h3>
                 <ul class="help-list">
                   <li>ブックマークアイコンから現在の検索条件を保存できます。</li>
@@ -746,6 +761,27 @@
               </section>
             </div>
           </div>
+          <section class="preset-manager" id="excludedItemsPanel" aria-labelledby="excludedItemsTitle" hidden>
+            <div class="preset-manager-header">
+              <div>
+                <h2 class="preset-manager-title" id="excludedItemsTitle">除外リスト <span id="excludedItemsCount" aria-live="polite"></span></h2>
+                <p class="preset-current-summary">解除すると検索結果に再び表示されます。</p>
+              </div>
+              <button class="preset-manager-close" id="excludedItemsClose" type="button" aria-label="除外リストを閉じる" title="閉じる">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <input class="text-field" id="excludedItemsSearch" type="search" aria-label="除外リスト内を検索" aria-controls="excludedItemsList" placeholder="アイテム名で検索">
+            <div class="scope-chip-group" id="excludedItemsScopes" role="group" aria-label="除外リストのアイテム種別">
+              <button class="chip" type="button" aria-pressed="true" data-excluded-scope="all">全て</button>
+              <button class="chip" type="button" aria-pressed="false" data-excluded-scope="equipment">装備</button>
+              <button class="chip" type="button" aria-pressed="false" data-excluded-scope="card">カード</button>
+              <button class="chip" type="button" aria-pressed="false" data-excluded-scope="enchantment">エンチャント</button>
+              <button class="chip" type="button" aria-pressed="false" data-excluded-scope="costume">衣装</button>
+            </div>
+            <div class="preset-empty" id="excludedItemsEmpty">除外したアイテムはありません。</div>
+            <ul id="excludedItemsList"></ul>
+          </section>
           <div class="preset-manager" id="presetManager" aria-label="検索条件プリセット" hidden>
             <div class="preset-manager-header">
               <div>
@@ -870,7 +906,7 @@
   <script src="./assets/job-filter.js?v=d99a7da54926"></script>
   <script src="./assets/item-search-service.js?v=1899000a018c"></script>
   <script src="./assets/item-description-history.js?v=3fc7a538774e"></script>
-  <script src="./assets/items.js?v=c96beddc3b62"></script>
+  <script src="./assets/items.js?v=5e2357de2c0a"></script>
   <script src="./assets/webmcp.js?v=3db0dd395c17"></script>
 </body>
 </html>
